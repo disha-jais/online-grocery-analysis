@@ -1,186 +1,96 @@
-# 🛒 Online Grocery Market Analysis - Blinkit vs JioMart vs Swiggy Instamart  
-### A Data-Driven Deep Dive into 100,000+ Orders in India’s Fast-Growing Quick-Commerce Market
+<div align="center">
 
-<!-- 🖼️ Banner Image -->
-<p align="center">
-  <img src="banner.png" alt="The Battle of India’s Online Grocery Giants Banner" width="100%">
-</p>
+# Online Grocery Analysis
 
----
+### Blinkit vs JioMart vs Swiggy Instamart: what 100,000 orders show
 
-## 🔑 Key findings
+An exploratory analysis of delivery delays, refunds, ratings and order value across three quick-commerce platforms.
 
-- **About 14% of orders were delayed** (13,672 of 100,000).
-- **Refunds are common: about 46% of orders.** The rate is almost the same with or without a delay (46.1% when delayed, 45.8% when on time), so delivery delay alone does not explain refunds.
-- **The three platforms look alike:** about 33,000 orders each, and an average order value of roughly ₹590 on all three.
+![Python](https://img.shields.io/badge/Python-pandas%20%7C%20seaborn-3776AB?style=flat-square)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?style=flat-square)
+![Orders](https://img.shields.io/badge/orders-100%2C000-informational?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-<p align="center">
-  <img src="images/delivery_delay_vs_refund_requested.png" alt="Heatmap of delivery delay against refund requests" width="48%">
-  <img src="images/average_order_value_by_platform.png" alt="Average order value by platform" width="48%">
-</p>
+<br>
+
+<img src="demo.gif" width="720" alt="Charts from the analysis: orders by platform, order value, refunds against delays, and orders by category">
+
+</div>
 
 ---
 
-## 📋 Project Overview
+## Key findings
 
-This project analyzes **100,000+ online grocery orders** across India’s leading quick-commerce platforms:
+| # | Finding | Number |
+|---|---|---|
+| 1 | **Late deliveries are not common** | 13.7% of orders (13,672 of 100,000) |
+| 2 | **Refunds are very common** | 45.8% of orders |
+| 3 | **A delay does not change the refund rate** | 46.1% when delayed, 45.8% when on time |
+| 4 | **The three platforms look almost the same** | About 33,100 to 33,400 orders each, average order value ₹589.5 to ₹592.9, delivery time about 29.5 minutes |
+| 5 | **Orders are spread evenly over six categories, but basket sizes differ a lot** | 16,500 to 16,900 orders each. Average order value: Personal Care ₹1,052, Grocery ₹848, Beverages ₹550, Dairy ₹451, Fruits & Vegetables ₹376, Snacks ₹273 |
+| 6 | **Ratings are split, not mostly happy** | 46.5% give 4 or 5 stars, 45.8% give 1 or 2 stars |
 
-- **Blinkit**
-- **JioMart**
-- **Swiggy Instamart**
+**What it means:** because refunds are the same with or without a delay, making deliveries faster alone would not bring refunds down here. A bigger lever would be what is being delivered and its quality.
 
-The goal is to understand key aspects of the fast-growing online grocery market, including:
+## What I noticed about the data
 
-- Customer behavior  
-- Delivery performance  
-- Refund and cancellation trends  
-- Platform competitiveness  
+- **Refunds match ratings exactly.** Every order rated 1 or 2 stars has a refund request, and no order rated 3, 4 or 5 does.
+- **The three platforms are nearly identical** on orders, order value and delivery time.
+- **The order date and time column is unusable** (hours go beyond 24), so I dropped it. That is why there is no peak-hour analysis.
 
-The analysis delivers **actionable, business-ready insights** backed by **Python-based analytics** and **visual storytelling**, helping decode how India’s quick-commerce ecosystem operates at scale.
+Real marketplace data is rarely this clean, so I treat this as a practice analysis of method, not as evidence about the real companies.
 
----
+## Tech stack
 
-## 🎯 Project Objectives
+| Part | Tools |
+|---|---|
+| Language | Python |
+| Analysis | pandas, NumPy |
+| Charts | seaborn, Matplotlib |
+| Environment | Jupyter Notebook |
 
-1. Identify order trends and top product categories  
-2. Compare **Average Order Value (AOV)** across platforms  
-3. Analyze delivery speed, delays, and operational efficiency  
-4. Understand refund behavior and key triggers  
-5. Study customer satisfaction using **service ratings**  
-6. Provide **data-backed business recommendations** for quick-commerce growth
- 
-
----
-
-## 🧰 Tools & Technologies
-
-| Category           | Tools Used                           |
-|--------------------|---------------------------------------|
-| Programming        | Python                                |
-| Libraries          | pandas, numpy, seaborn, matplotlib    |
-| Environment        | Jupyter Notebook                      |
-| Version Control    | Git & GitHub                          |
-| Visualization      | Seaborn & Matplotlib                  |
-
-
----
-
-## 📊 Key Insights
-
-| Area              | Insight                               | Business Takeaway                                 |
-|-------------------|----------------------------------------|---------------------------------------------------|
-| Delivery          | ~14% of orders face delays             | Improve routing efficiency & time-slot optimization |
-| Refunds           | 46% of orders involve refunds          | Strengthen quality checks & packaging processes    |
-| Customer Ratings  | Majority give 4–5 stars                | Maintain consistency to retain customer loyalty    |
-| AOV               | Platforms have similar AOV (~₹590)     | Use upselling & bundling to boost revenue          |
-| Product Trends    | Dairy & Grocery dominate               | Optimize inventory planning & SKU placement        |
-
-
-
----
-
-## 📈 Visual Analysis Includes
-- 📦 Orders by Platform and Product Category  
-- 💰 Average Order Value (AOV) Comparison  
-- ⏱️ Delivery Time Distribution & Delay Analysis  
-- 💸 Refund Request Patterns  
-- ⭐ Service Ratings Distribution  
-- 🔗 Correlation Heatmap among Key Numeric Features 
-
-All charts are in the [`images/`](images/) folder (also kept as `Images.zip`).
-
----
-
-## 🧩 Methodology
-
-1. **Data Cleaning & Sanitization**  
-   - Removed corrupted timestamp column  
-   - Validated categorical and numeric fields  
-
-2. **Exploratory Data Analysis (EDA)**  
-   - Conducted univariate and bivariate analysis  
-   - Generated summary statistics and distributions  
-
-3. **Visualization & Pattern Discovery**  
-   - Created charts using Seaborn and Matplotlib  
-   - Identified outliers and trends  
-
-4. **Insight Derivation**  
-   - Performed platform-level comparisons  
-   - Analyzed customer behavior patterns  
-
-5. **Business Interpretation**  
-   - Formulated actionable recommendations backed by data  
-
-
----
-
-## 🚀 How to Run This Project
-
-**Requirements:** Python 3.8+ and Jupyter Notebook 
+## Run it
 
 ```bash
-# Clone the repository
 git clone https://github.com/disha-jais/online-grocery-analysis.git
-
-# Navigate to the project folder
 cd online-grocery-analysis
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Open the Jupyter Notebook
 jupyter notebook EDA_Analysis.ipynb
 ```
 
----
-## 📁 Project Structure
+The repo includes a **1,000-order sample** (`sample_data.csv`), and the notebook uses it automatically. The numbers above come from the full 100,000-order file. To reproduce them, place that file next to the notebook as `data.csv`.
 
-```plaintext
-online-grocery-analysis/
-├── EDA_Analysis.ipynb   # Notebook with code, charts and insights
-├── sample_data.csv      # 1,000-order sample of the data
-├── images/              # Charts used in this README
-├── Images.zip           # The same charts, zipped
-├── banner.png
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
+## How the analysis was done
 
-## 💬 Conclusion
+1. **Clean and check** the columns, and drop the unreliable date and time column.
+2. **Explore** each variable on its own, then in pairs (platform, category, delay, refund, rating).
+3. **Chart** the patterns with seaborn and Matplotlib.
+4. **Compare platforms** and turn the patterns into plain recommendations.
 
-This analysis highlights how:  
+## Roadmap
 
-- **Speed** attracts customers  
-- **Reliability** retains them  
-- **Seamless refund processes** build trust  
+**Done**
+- [x] Cleaning, exploration, charts and written findings
+- [x] A small sample so anyone can run the notebook
 
-Blinkit, JioMart, and Swiggy Instamart are extremely close competitors.  
-However, the future leader will be the platform that optimizes:  
+**Ideas for next**
+- [ ] Predict refunds (leave the rating out, because it already decides the refund here)
+- [ ] Group customers with clustering
+- [ ] Sentiment analysis on the customer feedback text
+- [ ] An interactive Power BI or Tableau dashboard
 
-- Delivery consistency  
-- SKU quality  
-- Refund and replacement workflows  
-- Personalized customer experiences  
+## Project layout
 
+| Path | What is inside |
+|---|---|
+| `EDA_Analysis.ipynb` | The analysis: code, charts and findings |
+| `sample_data.csv` | 1,000-order sample of the data |
+| `images/` | Charts used in this README |
+| `Images.zip` | The same charts, zipped |
+| `requirements.txt` | Python packages |
 
----
+## Author
 
-## 📎 Future Enhancements
+Disha Jaiswal, data analyst. [LinkedIn](https://www.linkedin.com/in/disha-jais/) · [GitHub](https://github.com/disha-jais)
 
-- 🤖 Predictive modeling (e.g., refund prediction or delivery delay prediction)  
-- 👥 Customer segmentation using clustering techniques  
-- 📊 Power BI / Tableau dashboard for interactive storytelling  
-- 💬 Sentiment analysis on customer feedback  
-
-
----
-
-## 👩‍💻 Author
-**Disha Jaiswal**  
-📧 [dishajaiswal057@gmail.com](mailto:dishajaiswal057@gmail.com)  
-🔗 [LinkedIn](https://www.linkedin.com/in/disha-jais/)  
-💻 [GitHub](https://github.com/disha-jais)
-
-
+[MIT license](LICENSE)
