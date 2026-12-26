@@ -8,6 +8,19 @@
 
 ---
 
+## 🔑 Key findings
+
+- **About 14% of orders were delayed** (13,672 of 100,000).
+- **Refunds are common: about 46% of orders.** The rate is almost the same with or without a delay (46.1% when delayed, 45.8% when on time), so delivery delay alone does not explain refunds.
+- **The three platforms look alike:** about 33,000 orders each, and an average order value of roughly ₹590 on all three.
+
+<p align="center">
+  <img src="images/delivery_delay_vs_refund_requested.png" alt="Heatmap of delivery delay against refund requests" width="48%">
+  <img src="images/average_order_value_by_platform.png" alt="Average order value by platform" width="48%">
+</p>
+
+---
+
 ## 📋 Project Overview
 
 This project analyzes **100,000+ online grocery orders** across India’s leading quick-commerce platforms:
@@ -74,7 +87,7 @@ The analysis delivers **actionable, business-ready insights** backed by **Python
 - ⭐ Service Ratings Distribution  
 - 🔗 Correlation Heatmap among Key Numeric Features 
 
-**Note:** All visualization images are included in the `Images.zip` file in the root directory. Please unzip it locally to view the charts.
+All charts are in the [`images/`](images/) folder (also kept as `Images.zip`).
 
 ---
 
@@ -117,7 +130,7 @@ cd online-grocery-analysis
 pip install -r requirements.txt
 
 # Open the Jupyter Notebook
-jupyter notebook notebook/EDA_analysis.ipynb
+jupyter notebook EDA_Analysis.ipynb
 ```
 
 ---
@@ -125,17 +138,14 @@ jupyter notebook notebook/EDA_analysis.ipynb
 
 ```plaintext
 online-grocery-analysis/
-│
-├── sampledata.csv           # Dataset used for analysis
-│                
-├── EDA_analysis.ipynb       # Jupyter notebook with code, visuals and insights
-│
-├── images/
-│   └── charts.png           # Key visualization images
-│
-├── requirements.txt         # Python libraries needed to reproduce the project
-│
-└── README.md                # Project documentation
+├── EDA_Analysis.ipynb   # Notebook with code, charts and insights
+├── sample_data.csv      # 1,000-order sample of the data
+├── images/              # Charts used in this README
+├── Images.zip           # The same charts, zipped
+├── banner.png
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
 ## 💬 Conclusion
