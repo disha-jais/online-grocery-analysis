@@ -38,7 +38,7 @@ An exploratory analysis of delivery delays, refunds, ratings and order value acr
 - **The three platforms are nearly identical** on orders, order value and delivery time.
 - **The order date and time column is unusable** (hours go beyond 24), so I dropped it. That is why there is no peak-hour analysis.
 
-Real marketplace data is rarely this clean, so I treat this as a practice analysis of method, not as evidence about the real companies.
+**Data source:** a public dataset I found online. I did not record the original source, so I cannot confirm how it was collected. Real marketplace data is rarely this clean, so I treat this as a practice analysis of method, not as evidence about the real companies.
 
 ## Tech stack
 
